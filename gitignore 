@@ -1,0 +1,19 @@
+// Firestore Rules
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /worldchat/{msg} {
+      allow read: if true;
+      allow create: if request.auth != null;
+      allow delete: if request.auth.token.email == 'cjr62061@google.com';
+    }
+    match /users/{userId} {
+      allow read: if true;
+      allow write: if request.auth.uid == userId || request.auth.token.email == 'cjr62061@google.com';
+    }
+    match /scores/{userId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+  }
+}
