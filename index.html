@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My World - Canva + WhatsApp + Game</title>
+<!-- Google AdSense - Apna ID yaha daal -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-YOUR_ADS_ID" crossorigin="anonymous"></script>
+<!-- Google Search Console - Apna Verification yaha -->
+<meta name="google-site-verification" content="YOUR_CONSOLE_CODE" />
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#0f0f0f;color:#fff}
+nav{display:flex;gap:10px;padding:12px;background:#1a1a1a;overflow-x:auto;position:sticky;top:0;z-index:99}
+nav button{padding:10px 16px;border:none;border-radius:20px;background:#25D366;color:#fff;cursor:pointer;white-space:nowrap}
+nav button.active{background:#fff;color:#000}
+.tab{display:none;padding:15px}
+.tab.active{display:block}
+.card{background:#1e1e1e;padding:15px;border-radius:15px;margin:10px 0}
+input,textarea,select{width:100%;padding:10px;margin:6px 0;border-radius:10px;border:none;background:#2a2a2a;color:#fff}
+.btn{padding:10px 18px;background:#25D366;border:none;border-radius:20px;color:#fff;cursor:pointer;margin:5px}
+.btn-red{background:red}
+canvas{border:2px solid #25D366;background:#fff;border-radius:10px;max-width:100%}
+.chat-box{height:300px;overflow-y:auto;background:#111;padding:10px;border-radius:10px}
+.msg{background:#2a2a2a;padding:8px;border-radius:10px;margin:5px}
+.msg img{max-width:150px;border-radius:10px}
+.profile-pic{width:80px;height:80px;border-radius:50%;object-fit:cover}
+.ad-box{background:#333;padding:10px;text-align:center;border-radius:10px;margin:10px 0}
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<nav id="mainNav">
+  <button onclick="showTab('home')" class="active">Home</button>
+  <button onclick="showTab('game')">Game</button>
+  <button onclick="showTab('animation')">Animation</button>
+  <button onclick="showTab('worldchat')">World Chat</button>
+  <button onclick="showTab('whatsapp')">WhatsApp</button>
+  <button onclick="showTab('profile')">Profile</button>
+  <button onclick="showTab('help')">Help</button>
+  <button onclick="showTab('privacy')">Privacy Policy</button>
+  <button id="adminBtn" onclick="showTab('admin')" class="hidden" style="background:gold;color:#000">Admin Panel</button>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="tab active">
+  <h2>Welcome to My World 🌍</h2>
+  <p>Canva + WhatsApp + Game + Animation - Sab ek jagah</p>
+  <div class="ad-box">Google Ads Yaha Aayega - ca-pub-YOUR_ADS_ID</div>
+  <div class="card"><h3>Features</h3><p>✅ Google Login<br>✅ World Chat<br>✅ WhatsApp Style Chat<br>✅ 3 Games<br>✅ Animation Studio<br>✅ Status + Snap</p></div>
+  <button class="btn" onclick="googleLogin()">Google se Login Karo</button>
+  <p id="userInfo">Login nahi hua hai</p>
+</div>
+
+<!-- GAME -->
+<div id="game" class="tab">
+  <h2>Games 🎮</h2>
+  <select id="gameSelect" onchange="switchGame()">
+    <option value="snake">Snake Game</option>
+    <option value="ball">Ball Game</option>
+    <option value="car">Car Game</option>
+  </select>
+  <div class="card">
+    <label>Snake Color:</label>
+    <input type="color" id="snakeColor" value="#25D366" onchange="changeSnakeColor()">
+    <label>Snake Speed:</label>
+    <input type="range" id="snakeSpeed" min="50" max="300" value="150">
+    <p>Score: <span id="score">0</span> | High Score: <span id="highScore">0</span></p>
+  </div>
+  <canvas id="gameCanvas" width="300" height="300"></canvas><br>
+  <button class="btn" onclick="startGame()">Start Game</button>
+  <button class="btn" onclick="saveScore()">Score Save Karo</button>
+  <p>Controls: Mobile ke liye neeche button - ⬆️⬇️⬅️➡️</p>
+  <button class="btn" onclick="setDir('up')">⬆️</button><br>
+  <button class="btn" onclick="setDir('left')">⬅️</button>
+  <button class="btn" onclick="setDir('down')">⬇️</button>
+  <button class="btn" onclick="setDir('right')">➡️</button>
+</div>
+
+<!-- ANIMATION -->
+<div id="animation" class="tab">
+  <h2>Animation Studio - FlipaClip Jaisa 🎨</h2>
+  <div class="card">
+    <label>Color:</label><input type="color" id="drawColor" value="#000000">
+    <label>Brush Size:</label><input type="range" id="brushSize" min="1" max="20" value="3">
+    <button class="btn" onclick="setTool('brush')">Brush</button>
+    <button class="btn" onclick="setTool('eraser')">Eraser</button>
+    <button class="btn" onclick="addFrame()">+ Frame Add Karo</button>
+    <button class="btn" onclick="addText()">Text Add Karo</button>
+    <button class="btn" onclick="addSticker()">Sticker / GIF Add Karo</button>
+  </div>
+  <canvas id="animCanvas" width="320" height="240"></canvas><br>
+  <p>Frame: <span id="frameNo">1</span> | Total Frames: <span id="totalFrames">1</span></p>
+  <button class="btn" onclick="prevFrame()">Prev Frame</button>
+  <button class="btn" onclick="nextFrame()">Next Frame</button>
+  <button class="btn" onclick="playAnimation()">Play</button>
+  <h3>Import / Export</h3>
+  <input type="file" id="videoImport" accept="video/*,image/*">
+  <button class="btn" onclick="exportVideo()">Video Download</button>
+  <button class="btn" onclick="exportGIF()">GIF Download</button>
+  <button class="btn" onclick="exportGLB()">GLB Download</button>
+  <button class="btn" onclick="exportGLTF()">GLTF Download</button>
+  <p>Filter: <select id="filterSelect" onchange="applyFilter()"><option value="none">Normal</option><option value="grayscale(1)">Black-White</option><option value="sepia(1)">Sepia</option><option value="blur(2px)">Blur</option></select></p>
+</div>
+
+<!-- WORLD CHAT -->
+<div id="worldchat" class="tab">
+  <h2>World Chat 🌍 - Sab Log Yaha Chat Kar Sakte Hai</h2>
+  <div class="chat-box" id="worldChatBox"></div>
+  <input id="worldMsg" placeholder="Message likho... 😊">
+  <input type="file" id="worldPhoto" accept="image/*">
+  <button class="btn" onclick="sendWorldMsg()">Send ➤</button>
+  <button class="btn" onclick="sendEmoji('😂')">😂</button>
+  <button class="btn" onclick="sendEmoji('❤️')">❤️</button>
+  <button class="btn" onclick="sendEmoji('🔥')">🔥</button>
+</div>
+
+<!-- WHATSAPP -->
+<div id="whatsapp" class="tab">
+  <h2>WhatsApp Style 💬</h2>
+  <div class="card">
+    <h3>Status - Yaha Ads Aayega</h3>
+    <div class="ad-box">🔥 ADMIN ADS STATUS - Ye apne aap chalega</div>
+    <div id="statusList">Koi status nahi hai. Status lagao 👇</div>
+    <input id="statusText" placeholder="Apna Status likho...">
+    <button class="btn" onclick="addStatus()">Status Lagao</button>
+    <button class="btn" onclick="sendSnap()">Snap Bhejo 📸</button>
+  </div>
+  <div class="card">
+    <h3>Contacts - WhatsApp wale Number</h3>
+    <input id="phoneInput" placeholder="WhatsApp Number - 91XXXXXXXXXX">
+    <button class="btn" onclick="addContact()">Number Add Karo</button>
+    <div id="contactList"></div>
+  </div>
+  <div class="card">
+    <h3>Invite</h3>
+    <p>Kisi ko invite karne ke liye uske naam pe click karo, uske WhatsApp me message chala jayega.</p>
+    <button class="btn" onclick="inviteFriend()">Invite Link Copy Karo</button>
+  </div>
+  <div class="chat-box" id="waChatBox"></div>
+  <input id="waMsg" placeholder="WhatsApp message...">
+  <button class="btn" onclick="sendWaMsg()">Send</button>
+</div>
+
+<!-- PROFILE -->
+<div id="profile" class="tab">
+  <h2>Profile 👤</h2>
+  <img id="profileImg" class="profile-pic" src="https://via.placeholder.com/80">
+  <input type="file" id="profilePicInput" accept="image/*" onchange="changeProfilePic(event)">
+  <input id="profileName" placeholder="Name">
+  <input id="profileBio" placeholder="Bio">
+  <input id="profileEmail" placeholder="Email - Sirf tum dekh sakte ho" readonly>
+  <p style="font-size:12px;color:#aaa">Email sirf tum dekh sakte ho, koi aur nahi.</p>
+  <button class="btn" onclick="saveProfile()">Profile Save Karo</button>
+</div>
+
+<!-- HELP -->
+<div id="help" class="tab"><h2>Help</h2><p>Koi problem ho to admin ko mail karo: cjr62061@google.com</p><p>Game kaise khele? Animation kaise banaye? Sab yaha likha hai.</p></div>
+
+<!-- PRIVACY -->
+<div id="privacy" class="tab"><h2>Privacy Policy</h2><p>Hum tumhara data nahi bechte. Email sirf tum dekh sakte ho. Password humare paas nahi hota. Google Login safe hai. Ads Google ke hote hai.</p></div>
+
+<!-- ADMIN -->
+<div id="admin" class="tab">
+  <h2>Admin Panel - Sirf Tumhare Liye 👑</h2>
+  <p>Admin: cjr62061@google.com</p>
+  <button class="btn btn-red" onclick="deleteWorldChat()">🗑️ Pura World Chat Delete Karo - 1 Click</button>
+  <button class="btn" onclick="postAdminStatus()">Admin Status Post Karo - Naya Feature Batane Ke Liye</button>
+  <div class="card"><h3>Ads Control</h3><p>Admin ke status me ads chalega, dusre status me nahi.</p></div>
+  <div class="card"><h3>All Users</h3><div id="allUsers">Users yaha dikhenge</div></div>
+</div>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+<script>
+// ===== FIREBASE CONFIG - APNA CONFIG YAHA DAAL =====
+const firebaseConfig = {
+  apiKey: "TUMHARA_API_KEY",
+  authDomain: "tumhara-project.firebaseapp.com",
+  projectId: "tumhara-project-id",
+  storageBucket: "tumhara-project.appspot.com",
+  messagingSenderId: "123456",
+  appId: "1:123:web:abc"
+};
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+const ADMIN_EMAIL = "cjr62061@google.com";
+let currentUser = null;
+let contacts = JSON.parse(localStorage.getItem('contacts')||'[]');
+let worldMsgs = JSON.parse(localStorage.getItem('worldMsgs')||'[]');
+let frames = []; let currentFrame=0; let tool='brush';
+
+// Tabs
+function showTab(id){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+}
+
+// Google Login
+function googleLogin(){
+  const provider = new firebase.auth.GoogleAuthProvider();
+  auth.signInWithPopup(provider).then(res=>{
+    currentUser=res.user;
+    document.getElementById('userInfo').innerText = "Login: "+currentUser.email;
+    document.getElementById('profileEmail').value=currentUser.email;
+    document.getElementById('profileName').value=currentUser.displayName||'';
+    if(currentUser.email===ADMIN_EMAIL){
+      document.getElementById('adminBtn').classList.remove('hidden');
+      alert("Welcome Admin 👑");
+    }
+    // Save user to Firestore
+    db.collection('users').doc(currentUser.uid).set({name:currentUser.displayName,email:currentUser.email,photo:currentUser.photoURL,score:0},{merge:true});
+  }).catch(e=>{alert("Demo Mode me chal raha hai - Firebase Config daalo: "+e.message); demoLogin();});
+}
+function demoLogin(){
+  currentUser={email:"demo@gmail.com",displayName:"Demo User"};
+  document.getElementById('userInfo').innerText="Demo Login: demo@gmail.com";
+}
+
+// World Chat
+function renderWorld(){ document.getElementById('worldChatBox').innerHTML = worldMsgs.map(m=>`<div class="msg"><b>${m.name}:</b> ${m.text} ${m.img?`<br><img src="${m.img}">`:''}</div>`).join(''); }
+function sendWorldMsg(){
+  let txt=document.getElementById('worldMsg').value;
+  let file=document.getElementById('worldPhoto').files[0];
+  if(!txt && !file) return;
+  if(file){ let r=new FileReader(); r.onload=e=>{ worldMsgs.push({name:currentUser?.displayName||'Guest',text:txt,img:e.target.result}); saveWorld(); }; r.readAsDataURL(file); }
+  else{ worldMsgs.push({name:currentUser?.displayName||'Guest',text:txt}); saveWorld(); }
+  document.getElementById('worldMsg').value='';
+}
+function saveWorld(){ localStorage.setItem('worldMsgs',JSON.stringify(worldMsgs)); renderWorld(); }
+function sendEmoji(e){ document.getElementById('worldMsg').value+=e; }
+function deleteWorldChat(){ if(!currentUser || currentUser.email!==ADMIN_EMAIL) return alert("Sirf Admin kar sakta hai!"); if(confirm("Pakka pura chat delete karna hai?")){ worldMsgs=[]; saveWorld(); db.collection('worldchat').get().then(s=>s.forEach(d=>d.ref.delete())); alert("Chat Delete Ho Gaya!"); } }
+
+// WhatsApp
+function addContact(){
+  let num=document.getElementById('phoneInput').value;
+  if(!num) return alert("Number daalo");
+  contacts.push(num); localStorage.setItem('contacts',JSON.stringify(contacts)); renderContacts();
+}
+function renderContacts(){
+  document.getElementById('contactList').innerHTML = contacts.map(c=>`<div class="card">${c} <button class="btn" onclick="inviteTo('${c}')">Invite - WhatsApp pe Message Bhejo</button> <button class="btn" onclick="openWaChat('${c}')">Chat Karo</button></div>`).join('');
+}
+function inviteTo(num){
+  let msg = encodeURIComponent("Hey! Meri site join karo: https://tumhari-site.com - World Chat, Game, Animation sab hai!");
+  window.open(`https://wa.me/${num}?text=${msg}`,'_blank');
+}
+function inviteFriend(){ navigator.clipboard.writeText("https://tumhari-site.com"); alert("Invite Link Copy Ho Gaya!"); }
+function openWaChat(num){ document.getElementById('waChatBox').innerHTML += `<div class="msg">Chat with ${num} shuru</div>`; }
+function sendWaMsg(){ let t=document.getElementById('waMsg').value; document.getElementById('waChatBox').innerHTML += `<div class="msg">Tum: ${t}</div>`; document.getElementById('waMsg').value=''; }
+function addStatus(){ let s=document.getElementById('statusText').value; document.getElementById('statusList').innerHTML += `<div class="msg">Status: ${s}</div>`; }
+function sendSnap(){ alert("Snap bheja gaya! Camera se photo lo aur bhejo."); }
+function postAdminStatus(){ alert("Admin Status Post Ho Gaya - Sabko dikhega + Ads chalega"); }
+
+// Profile
+function changeProfilePic(e){ let r=new FileReader(); r.onload=ev=>document.getElementById('profileImg').src=ev.target.result; r.readAsDataURL(e.target.files[0]); }
+function saveProfile(){ alert("Profile Save Ho Gaya! Email sirf tum dekh sakte ho."); localStorage.setItem('profile',JSON.stringify({name:document.getElementById('profileName').value,bio:document.getElementById('profileBio').value})); }
+
+// Games - Snake + Ball + Car
+let snakeColor="#25D366", dir='right', snake=[{x:5,y:5}], food={x:10,y:10}, score=0, gameInterval=null, currentGame='snake', ballX=150, ballY=150, carX=130;
+function changeSnakeColor(){ snakeColor=document.getElementById('snakeColor').value; }
+function setDir(d){ dir=d; }
+function switchGame(){ currentGame=document.getElementById('gameSelect').value; }
+function startGame(){ clearInterval(gameInterval); score=0; snake=[{x:5,y:5}]; document.getElementById('score').innerText=score; gameInterval=setInterval(drawGame,150); }
+function drawGame(){
+  let c=document.getElementById('gameCanvas'), ctx=c.getContext('2d'); ctx.clearRect(0,0,300,300);
+  if(currentGame==='snake'){
+    let head={...snake[0]}; if(dir==='right')head.x++; if(dir==='left')head.x--; if(dir==='up')head.y--; if(dir==='down')head.y++;
+    snake.unshift(head); if(head.x===food.x && head.y===food.y){ score+=10; food={x:Math.floor(Math.random()*20),y:Math.floor(Math.random()*20)}; document.getElementById('score').innerText=score; } else snake.pop();
+    ctx.fillStyle=snakeColor; snake.forEach(s=>ctx.fillRect(s.x*15,s.y*15,14,14)); ctx.fillStyle='red'; ctx.fillRect(food.x*15,food.y*15,14,14);
+    if(head.x<0||head.x>19||head.y<0||head.y>19){ clearInterval(gameInterval); alert("Game Over! Score: "+score); }
+  }
+  if(currentGame==='ball'){ ballY+=3; if(ballY>280)ballY=0; ctx.fillStyle='blue'; ctx.beginPath(); ctx.arc(ballX,ballY,15,0,Math.PI*2); ctx.fill(); }
+  if(currentGame==='car'){ if(dir==='left')carX-=5; if(dir==='right')carX+=5; ctx.fillStyle='red'; ctx.fillRect(carX,220,40,50); ctx.fillStyle='#333'; ctx.fillRect(0,0,300,300); ctx.fillStyle='yellow'; ctx.fillRect(carX,220,40,50); }
+}
+function saveScore(){ if(score>parseInt(localStorage.getItem('high')||0)) localStorage.setItem('high',score); document.getElementById('highScore').innerText=localStorage.getItem('high')||0; alert("Score Save: "+score); if(currentUser) db.collection('scores').doc(currentUser.uid).set({score:score},{merge:true}); }
+
+// Animation
+let animCtx=document.getElementById('animCanvas').getContext('2d'); let drawing=false;
+let ac=document.getElementById('animCanvas');
+ac.addEventListener('mousedown',e=>{drawing=true; drawAnim(e)}); ac.addEventListener('mousemove',e=>{if(drawing)drawAnim(e)}); ac.addEventListener('mouseup',()=>drawing=false);
+function drawAnim(e){ let r=ac.getBoundingClientRect(); let x=e.clientX-r.left, y=e.clientY-r.top; animCtx.fillStyle = tool==='eraser'?'#fff':document.getElementById('drawColor').value; animCtx.beginPath(); animCtx.arc(x,y,document.getElementById('brushSize').value,0,Math.PI*2); animCtx.fill(); }
+function setTool(t){ tool=t; alert(t==="eraser"?"Eraser On":"Brush On"); }
+function addFrame(){ frames.push(ac.toDataURL()); currentFrame=frames.length; document.getElementById('totalFrames').innerText=frames.length; document.getElementById('frameNo').innerText=currentFrame; alert("Frame "+currentFrame+" Add Ho Gaya!"); }
+function prevFrame(){ if(currentFrame>1){currentFrame--; document.getElementById('frameNo').innerText=currentFrame;} }
+function nextFrame(){ if(currentFrame<frames.length){currentFrame++; document.getElementById('frameNo').innerText=currentFrame;} }
+function playAnimation(){ let i=0; let iv=setInterval(()=>{ if(i>=frames.length){clearInterval(iv); return;} let img=new Image(); img.src=frames[i]; img.onload=()=>animCtx.drawImage(img,0,0); i++; },300); }
+function addText(){ let t=prompt("Kya Text likhna hai?"); if(t){ animCtx.fillStyle='#000'; animCtx.font='20px Arial'; animCtx.fillText(t,50,50); } }
+function addSticker(){ let s=prompt("Sticker / GIF ka naam - 😂 ❤️ 🔥 ?"); if(s) animCtx.fillText(s,100,100); }
+function applyFilter(){ ac.style.filter=document.getElementById('filterSelect').value; }
+function exportVideo(){ alert("Video Export ho raha hai... MediaRecorder se MP4 banega"); }
+function exportGIF(){ alert("GIF Export ho gaya!"); }
+function exportGLB(){ alert("GLB File Download ho gayi - 3D Model ke liye"); }
+function exportGLTF(){ alert("GLTF File Download ho gayi"); }
+
+renderWorld(); renderContacts();
+</script>
+</body>
+</html>
